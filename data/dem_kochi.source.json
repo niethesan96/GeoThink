@@ -1,0 +1,88 @@
+{
+  "city": "Kochi",
+  "state": "Kerala",
+  "slug": "kochi",
+  "path": "D:\\geothink\\data\\dem_kochi.tif",
+  "bounds_wgs84": [
+    76.17,
+    9.86,
+    76.41,
+    10.1
+  ],
+  "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+  "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+  "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+  "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded_at": "2026-10-29T13:49:09.272349+00:00",
+  "tile_zoom": 12,
+  "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+  "sha256": "59a314f8fe269128f5463fd43c4245268d352fdf5dd35f1f9c07f1beac890971",
+  "tiles": [
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1932.tif",
+      "sha256": "87ebda70ea3da4cbcf9af7fb8e5693bb756f6134e8007ef18778e3622f12c1c8"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1933.tif",
+      "sha256": "4b2f4021823100e6dba77b5e2caefa3174cba0cb293156bed3213e9860ff6691"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1934.tif",
+      "sha256": "aee5ae42371c008a36910e13433d639437379b11f29d3a639dc1b14370bb8bd6"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1935.tif",
+      "sha256": "11f06362d6b220cacd84b60e15565dd0155ab142ea1aee760bf0cfb8fe8e1ec8"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1932.tif",
+      "sha256": "5335d06626b6e6c7c6c1cd4d9cd5d634d6d7af48daa63e6445502d2d16ecba2f"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1933.tif",
+      "sha256": "ee1abbadece3437dc148b7ca3ca9f71eb8c9f7edc5401c49cef441d09ab09ef2"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1934.tif",
+      "sha256": "db77711393a57d13514d43ad7a6b14573a7bd8f2c194f0c1dde819cc78b170b4"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1935.tif",
+      "sha256": "bfd15d00a498a633b4b9947c16533ae769382b9f4542a0fa3870a7688e88a58b"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1932.tif",
+      "sha256": "66db8c77896ac4ef600aa1a2488268869479dc05d8cd366d251a71d391e47e13"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1933.tif",
+      "sha256": "f8e392a87e655530c268e0bb093c46b2eb746ffe5d38d3d653b747f7e56416ea"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1934.tif",
+      "sha256": "101887323cff4dd257e158bc829eee722247a9bec87b1be4470d6bf2fb10b2c5"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1935.tif",
+      "sha256": "1a07f62f5e907a46081294e6c3146a03813d64430b5e66bd7bb5adc384a35e92"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1932.tif",
+      "sha256": "c0f21b21eb2f05b3b2e1a7e2a57b2a2c81fcd461ef4d02d1b185b6be273d4642"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1933.tif",
+      "sha256": "d0df31412fa267ad9e3117083da1e83ae85d042493a347a3ea6eaf394d46ec05"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1934.tif",
+      "sha256": "93f8322d6260a2344940ca281db3e4c74002fa439aa3adca32802ef013ebac21"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1935.tif",
+      "sha256": "4ed523be55518be0b23fc74e706d262a3b93390f00867aae850d05d9d17c7040"
+    }
+  ],
+  "acquisition_date": "Not inferred from download time; source terrain is historical/blended"
+}

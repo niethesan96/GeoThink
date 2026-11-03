@@ -1,0 +1,72 @@
+{
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "slug": "coimbatore",
+  "path": "D:\\geothink\\data\\dem_coimbatore.tif",
+  "bounds_wgs84": [
+    76.84,
+    10.9,
+    77.08,
+    11.14
+  ],
+  "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+  "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+  "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+  "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded_at": "2026-10-29T13:49:30.983890+00:00",
+  "tile_zoom": 12,
+  "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+  "sha256": "11510db681cf0bf6e35885e7672ae2cf401bcd1e82406ec4acd90a3e4467f51c",
+  "tiles": [
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1920.tif",
+      "sha256": "f5af565d13d20fffc5d3b2da4c91718816b1ac22d9acfd4d272c1aad85c94636"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1921.tif",
+      "sha256": "aaea7525aef9cc63f5bad14d9dd63b8c27166983cc67f069ddda090570a37073"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1922.tif",
+      "sha256": "7a28f72a0a98a9c672ef8c955beab174f87f7d0caeb4743622daa4fdc2b96ce2"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1923.tif",
+      "sha256": "0d3d7e4ad45ec92d3688267cff765a5c9abc59a1f1f89d05248d6024d28c055e"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1920.tif",
+      "sha256": "0f627e6ed10d8c7f60ee533b799604ff896d55ab323d786ce8f4df5a3c7bce3a"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1921.tif",
+      "sha256": "0b8f62c2a812a846b133ef43b8bb977b489e17484a72c8eabfa99ce97cd77ab1"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1922.tif",
+      "sha256": "9680844b9f88cb84a584aea2eeabea45988d63903075ab210425a3b82f70c1de"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1923.tif",
+      "sha256": "6f62f6375eed2cb766b7fd3cf05049ff1b30ce4326215f9e6f3621a4579e8463"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1920.tif",
+      "sha256": "daea1c178cd92872cdeb67ab111a28f4ca9b59cc1dce834e6118096339da0b39"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1921.tif",
+      "sha256": "b7fd6b220462834efa32994825a4ca7c065788586620ca128c5c8f339acceb57"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1922.tif",
+      "sha256": "773d76acfe99385f4b106825ed1546eb0b9f3c0a1e56892476c21692b9764872"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1923.tif",
+      "sha256": "0bd335484eecd848d642f5547dbea77024ab164324e4b8c0d044e4d213410606"
+    }
+  ],
+  "acquisition_date": "Not inferred from download time; source terrain is historical/blended"
+}

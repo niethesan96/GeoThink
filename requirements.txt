@@ -1,0 +1,28 @@
+# Python 3.11+; tested with Gradio 6.12 and Rasterio 1.4.4.
+# Web app / API
+gradio>=6.0,<7
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.28,<1
+pydantic>=2.10,<3
+python-dotenv>=1.0,<2
+faiss-cpu>=1.8,<2
+psycopg[binary]>=3.2,<4
+
+# GIS and numerical processing
+rasterio>=1.4,<2
+geopandas>=1.0,<2
+shapely>=2.0,<3
+whitebox>=2.3,<3
+numpy>=1.26,<2
+pandas>=2.0,<4
+scipy>=1.11,<2
+
+# Maps and evaluation
+matplotlib>=3.8,<4
+folium>=0.18,<1
+plotly>=5.15,<7
+
+# Optional adapters (not needed for normal operation):
+# osmnx>=1.6
+# sentence-transformers>=2.2.0

@@ -1,0 +1,995 @@
+{
+  "created": "2026-10-29T14:07:25.712537+00:00",
+  "purpose": "Functional integration and geospatial data-integrity tests, not observed flood accuracy",
+  "limitations": [
+    "Passed means software/data-integrity checks passed; it does not imply full spatial coverage or accurate flood prediction.",
+    "City rectangles are research AOIs, not official administrative boundaries.",
+    "New city DEMs are blended Terrain Tiles samples, not independently verified uniform SRTM 30m.",
+    "Coastal AOIs can contain open water; percentages are classified raster cells, not land exposure.",
+    "No observed event ground truth was supplied, so no measured flood IoU/accuracy is claimed."
+  ],
+  "runs": [
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        881,
+        864
+      ],
+      "bounds_wgs84": [
+        77.47762259796883,
+        12.847634959516096,
+        77.72249922599785,
+        13.092419513137445
+      ],
+      "pixel_size_m": [
+        30.45368222886313,
+        30.45368222886313
+      ],
+      "classified_pct": 96.412,
+      "classified_cells": 733870,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 18.888,
+      "stream_cells": 19804,
+      "hand_min": 0.0,
+      "hand_max": 97.3984375,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\bengaluru_9ce9b0a6a4c3",
+      "risk_raster": "D:\\geothink\\outputs\\bengaluru_9ce9b0a6a4c3\\flood_risk_bengaluru.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 0.0001220703125,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "slug": "bengaluru",
+        "path": "D:\\geothink\\data\\dem_bengaluru.tif",
+        "bounds_wgs84": [
+          77.48,
+          12.85,
+          77.72,
+          13.09
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:48:33.230861+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "5c6d10a551f2d989996718cb2208160aface6f3c008535e1fce461aaa61c5d45",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1897.tif",
+            "sha256": "4987fa1574a2c02d5c8fbd3d2d4533f7903b4f0861f33de9fb60d55283f1a414"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1898.tif",
+            "sha256": "b4ed56d10f3ca07a84ea78d6e2df76aab89c6f4cfa8bf781d890654867eca901"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1899.tif",
+            "sha256": "ed0f5677d504d9aa85f16c688546a03ada25e863c4347484915ccac7385b60d8"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1900.tif",
+            "sha256": "524c261049282da7326146c416672ccf10b54366b6915273522a457eec134f26"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1897.tif",
+            "sha256": "492f440178d523fafe2f2a0b33da403a85f1a37b03a756c7ce4b2a073d5ab04e"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1898.tif",
+            "sha256": "f898ca9447589d818101822422b5882693661bf33ec33a1f5a52806f6a0d251a"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1899.tif",
+            "sha256": "cf73ceb1d8c6849ad4e11e4855dcc95751d3cc2f206a70c08368f3f42b2dadcc"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1900.tif",
+            "sha256": "cb035fd03bff4b044252aa1b999e43b59cbafdcede01652856341e4a2d0df0b7"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1897.tif",
+            "sha256": "b631ff09a007282db7ede6480d7939587e0ae1cedfc977c9e486bffcbbd9087c"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1898.tif",
+            "sha256": "bfa6abd90405a2215519f91e9d0e75a3b848a3a4cbca83b3352e63ecdce297ee"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1899.tif",
+            "sha256": "6f5a9fe6d7a923ace2d77c5054d96cefe023078bcfb998cbb38f75b5b6e86a45"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1900.tif",
+            "sha256": "d8c09f726d5f2c9a3dd0b7c110d71fa495c7f7077e60ce1e1de3c7337881675d"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1897.tif",
+            "sha256": "caa852ada2a452f655b4e9f28bfe009282507729d523dc2ebfe993de7db77f4c"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1898.tif",
+            "sha256": "9f39b2ecb195a4f0af2f49d52440ff682b5d0a8ad1d51eb74d7c773df74991d8"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1899.tif",
+            "sha256": "478300fbfa22f4c67018784538aa74e24a461965ab47ede4be3a54404e231d23"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1900.tif",
+            "sha256": "358f74523c7f31673d8c338dcecc8920d0117bc95fdb429ebdad33e666f249aa"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 28.22,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        892,
+        858
+      ],
+      "bounds_wgs84": [
+        78.35655367998076,
+        17.267107505097687,
+        78.60319011312794,
+        17.513049852497524
+      ],
+      "pixel_size_m": [
+        30.15098262037676,
+        30.15098262037676
+      ],
+      "classified_pct": 95.648,
+      "classified_cells": 732026,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 21.285,
+      "stream_cells": 21233,
+      "hand_min": 0.0,
+      "hand_max": 103.88571166992188,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\hyderabad_6565f7dc79b9",
+      "risk_raster": "D:\\geothink\\outputs\\hyderabad_6565f7dc79b9\\flood_risk_hyderabad.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 0.0001220703125,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "slug": "hyderabad",
+        "path": "D:\\geothink\\data\\dem_hyderabad.tif",
+        "bounds_wgs84": [
+          78.36,
+          17.27,
+          78.6,
+          17.51
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:48:46.987129+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "133557be23492efa46d3a31f62630ff7a2428c80bff373573cb5ecfb5ff81189",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1845.tif",
+            "sha256": "69d78e720d2b8192aa6c6b8ab106599f81a63c06ad1fcbfc155b3d98e9b1a650"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1846.tif",
+            "sha256": "03d37608598397b83454064a148ccfb8c673a790c01237cc9e7f92978842ab47"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1847.tif",
+            "sha256": "bff9805e26f3e8bba1de3ebaacece64ecd8c2ea409eeb2e464c855b72d546a81"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1848.tif",
+            "sha256": "cdecdee987cb1c41ec0b2644462fae6af564217c68b9fc079a37d97710cbb051"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1845.tif",
+            "sha256": "8a0a4d0f0b85a84d176ba34d6905caab7b8df2a96dab9b8a2609277b4a62fb8f"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1846.tif",
+            "sha256": "b5535236ff131cebe54a5a5a203dbddc1dc66fc25c30d8bbf855d3c0465f6d38"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1847.tif",
+            "sha256": "fc23d31e7784e71d3985b8b9319ac985d2c1c9e982d15314dc249a43cafb1f05"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1848.tif",
+            "sha256": "388ec895d7a02aef07b9a6071388561fa73743a4930ba7e1444e66ee3816d40b"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1845.tif",
+            "sha256": "083a12ea0cf204d8f71adc9ed17a8199a8692113b53f6834d9be345f46875efe"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1846.tif",
+            "sha256": "90857f0d08a589f47d7005d1891b184fc0938d81fc3783cf1e6e81933d4251fa"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1847.tif",
+            "sha256": "1ada9d9298a5d9219ef39117d662ab64f07d3bddc33e3e8a22e07abc85d4f8d5"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1848.tif",
+            "sha256": "52e989178b5ea6d70e54ae826cf4aaaee5c538ce1216472cc52a97b4205cc104"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1845.tif",
+            "sha256": "9043e4192eb0e4fc624dbdee3257cc2edb3605aa49c9923d11bc6d880e779c8a"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1846.tif",
+            "sha256": "76e2aa2cbf1d09386211cd1ee06bab77bbae6ac280c56bc5c33326a4cff55605"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1847.tif",
+            "sha256": "340f7a4f384c51f9711a0c639af0b799494659d6472bca99518710e9e4ff9ad1"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1848.tif",
+            "sha256": "014c00f8a5cecaa78427db71579333a03e55ba7f3227d6a94c183cd059ad85f1"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 19.44,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        871,
+        864
+      ],
+      "bounds_wgs84": [
+        76.16914352089255,
+        9.85911381458671,
+        76.41114525569654,
+        10.10093920313368
+      ],
+      "pixel_size_m": [
+        30.586424659573485,
+        30.586424659573485
+      ],
+      "classified_pct": 98.234,
+      "classified_cells": 739251,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 51.569,
+      "stream_cells": 24718,
+      "hand_min": 0.0,
+      "hand_max": 64.2492904663086,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\kochi_d3b194bd3881",
+      "risk_raster": "D:\\geothink\\outputs\\kochi_d3b194bd3881\\flood_risk_kochi.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 1.52587890625e-05,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Kochi",
+        "state": "Kerala",
+        "slug": "kochi",
+        "path": "D:\\geothink\\data\\dem_kochi.tif",
+        "bounds_wgs84": [
+          76.17,
+          9.86,
+          76.41,
+          10.1
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:49:09.272349+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "59a314f8fe269128f5463fd43c4245268d352fdf5dd35f1f9c07f1beac890971",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1932.tif",
+            "sha256": "87ebda70ea3da4cbcf9af7fb8e5693bb756f6134e8007ef18778e3622f12c1c8"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1933.tif",
+            "sha256": "4b2f4021823100e6dba77b5e2caefa3174cba0cb293156bed3213e9860ff6691"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1934.tif",
+            "sha256": "aee5ae42371c008a36910e13433d639437379b11f29d3a639dc1b14370bb8bd6"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2914/1935.tif",
+            "sha256": "11f06362d6b220cacd84b60e15565dd0155ab142ea1aee760bf0cfb8fe8e1ec8"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1932.tif",
+            "sha256": "5335d06626b6e6c7c6c1cd4d9cd5d634d6d7af48daa63e6445502d2d16ecba2f"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1933.tif",
+            "sha256": "ee1abbadece3437dc148b7ca3ca9f71eb8c9f7edc5401c49cef441d09ab09ef2"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1934.tif",
+            "sha256": "db77711393a57d13514d43ad7a6b14573a7bd8f2c194f0c1dde819cc78b170b4"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2915/1935.tif",
+            "sha256": "bfd15d00a498a633b4b9947c16533ae769382b9f4542a0fa3870a7688e88a58b"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1932.tif",
+            "sha256": "66db8c77896ac4ef600aa1a2488268869479dc05d8cd366d251a71d391e47e13"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1933.tif",
+            "sha256": "f8e392a87e655530c268e0bb093c46b2eb746ffe5d38d3d653b747f7e56416ea"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1934.tif",
+            "sha256": "101887323cff4dd257e158bc829eee722247a9bec87b1be4470d6bf2fb10b2c5"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2916/1935.tif",
+            "sha256": "1a07f62f5e907a46081294e6c3146a03813d64430b5e66bd7bb5adc384a35e92"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1932.tif",
+            "sha256": "c0f21b21eb2f05b3b2e1a7e2a57b2a2c81fcd461ef4d02d1b185b6be273d4642"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1933.tif",
+            "sha256": "d0df31412fa267ad9e3117083da1e83ae85d042493a347a3ea6eaf394d46ec05"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1934.tif",
+            "sha256": "93f8322d6260a2344940ca281db3e4c74002fa439aa3adca32802ef013ebac21"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2917/1935.tif",
+            "sha256": "4ed523be55518be0b23fc74e706d262a3b93390f00867aae850d05d9d17c7040"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy.",
+        "Coastal indicators were detected. This run uses HAND screening and does not simulate storm surge or coastal inundation.",
+        "No land/water mask is supplied. Sea-level open-water pixels in the DEM can appear highly susceptible; percentages describe classified raster cells, not land area."
+      ],
+      "seconds": 18.09,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        875,
+        864
+      ],
+      "bounds_wgs84": [
+        76.83850857335915,
+        10.89841858251309,
+        77.08157359261811,
+        11.141567113940122
+      ],
+      "pixel_size_m": [
+        30.546664426327467,
+        30.546664426327467
+      ],
+      "classified_pct": 96.565,
+      "classified_cells": 730034,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 27.74,
+      "stream_cells": 25199,
+      "hand_min": 0.0,
+      "hand_max": 893.2088623046875,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\coimbatore_25cf874e5258",
+      "risk_raster": "D:\\geothink\\outputs\\coimbatore_25cf874e5258\\flood_risk_coimbatore.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 0.000244140625,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "slug": "coimbatore",
+        "path": "D:\\geothink\\data\\dem_coimbatore.tif",
+        "bounds_wgs84": [
+          76.84,
+          10.9,
+          77.08,
+          11.14
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:49:30.983890+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "11510db681cf0bf6e35885e7672ae2cf401bcd1e82406ec4acd90a3e4467f51c",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1920.tif",
+            "sha256": "f5af565d13d20fffc5d3b2da4c91718816b1ac22d9acfd4d272c1aad85c94636"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1921.tif",
+            "sha256": "aaea7525aef9cc63f5bad14d9dd63b8c27166983cc67f069ddda090570a37073"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1922.tif",
+            "sha256": "7a28f72a0a98a9c672ef8c955beab174f87f7d0caeb4743622daa4fdc2b96ce2"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2922/1923.tif",
+            "sha256": "0d3d7e4ad45ec92d3688267cff765a5c9abc59a1f1f89d05248d6024d28c055e"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1920.tif",
+            "sha256": "0f627e6ed10d8c7f60ee533b799604ff896d55ab323d786ce8f4df5a3c7bce3a"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1921.tif",
+            "sha256": "0b8f62c2a812a846b133ef43b8bb977b489e17484a72c8eabfa99ce97cd77ab1"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1922.tif",
+            "sha256": "9680844b9f88cb84a584aea2eeabea45988d63903075ab210425a3b82f70c1de"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2923/1923.tif",
+            "sha256": "6f62f6375eed2cb766b7fd3cf05049ff1b30ce4326215f9e6f3621a4579e8463"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1920.tif",
+            "sha256": "daea1c178cd92872cdeb67ab111a28f4ca9b59cc1dce834e6118096339da0b39"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1921.tif",
+            "sha256": "b7fd6b220462834efa32994825a4ca7c065788586620ca128c5c8f339acceb57"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1922.tif",
+            "sha256": "773d76acfe99385f4b106825ed1546eb0b9f3c0a1e56892476c21692b9764872"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2924/1923.tif",
+            "sha256": "0bd335484eecd848d642f5547dbea77024ab164324e4b8c0d044e4d213410606"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 18.83,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        881,
+        850
+      ],
+      "bounds_wgs84": [
+        80.51940695752162,
+        16.39956588645609,
+        80.76032746920616,
+        16.640416339580824
+      ],
+      "pixel_size_m": [
+        30.190207405282482,
+        30.190207405282482
+      ],
+      "classified_pct": 97.432,
+      "classified_cells": 729621,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 64.266,
+      "stream_cells": 25023,
+      "hand_min": 0.0,
+      "hand_max": 321.87310791015625,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\vijayawada_c914b62d9a32",
+      "risk_raster": "D:\\geothink\\outputs\\vijayawada_c914b62d9a32\\flood_risk_vijayawada.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 6.103515625e-05,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Vijayawada",
+        "state": "Andhra Pradesh",
+        "slug": "vijayawada",
+        "path": "D:\\geothink\\data\\dem_vijayawada.tif",
+        "bounds_wgs84": [
+          80.52,
+          16.4,
+          80.76,
+          16.64
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:49:51.697128+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "2385f54a027c7f42dd844505ce392c686fa0e960e9f522c1a20923ac3e9d24c0",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1855.tif",
+            "sha256": "95a8a1cbd94f9c7a2c18fee6b9e902590d8ac3c6d1f9514e5315ba95fb8e8df5"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1856.tif",
+            "sha256": "3ccd10507737aa382f00d19ece53cd6bb754aaad52f40477037ef6e03f39f8b9"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1857.tif",
+            "sha256": "3264d1ef332d0c658324d645abab98ae5f181dfab2a5fca5b7e1f6748afd9c20"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1858.tif",
+            "sha256": "7d63bc4592ada5de79f9609c37dbc527b150aad55d75816b8e223faa3dd64462"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1855.tif",
+            "sha256": "388791fe35818276d599d7e6ae4938b5aeefc0527f71053b75cb4c5fa53eaeb4"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1856.tif",
+            "sha256": "9748896a3c6ec0e35af6f6bccf220f2e0ceb018c878de2650449c8286f5fbd09"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1857.tif",
+            "sha256": "c05a3f3c72ee0c2edd8372fb759bb31e90f98f7617672b3ad18a5e25626325f3"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1858.tif",
+            "sha256": "90fe0326f4a7c0e6c952fab63c66bf72789b882436c62c5f0a689332a3defddc"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1855.tif",
+            "sha256": "d6dada9d50ef1348d308d743985a591c8e2ee6d4aa115360d84902b286aa9ae9"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1856.tif",
+            "sha256": "167616624a958b08adc4cb4f3bd47ea56cf208e62e9e55ba7f7d48d61469343c"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1857.tif",
+            "sha256": "dfe73e2ed86ce5342cb7acb3a05a246e8d79fcef1a53bec72db91718bdbb2d4c"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1858.tif",
+            "sha256": "55443792a296461f90125be31189e380fa24b94c53ffaf0139d3ac1a1d02f6f2"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 18.33,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        876,
+        862
+      ],
+      "bounds_wgs84": [
+        76.51862168063033,
+        12.178695360871854,
+        76.76159695371464,
+        12.421452626886904
+      ],
+      "pixel_size_m": [
+        30.473864839304703,
+        30.473864839304703
+      ],
+      "classified_pct": 97.084,
+      "classified_cells": 733093,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 19.182,
+      "stream_cells": 20878,
+      "hand_min": 0.0,
+      "hand_max": 321.81927490234375,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\mysuru_4f5d60083dde",
+      "risk_raster": "D:\\geothink\\outputs\\mysuru_4f5d60083dde\\flood_risk_mysuru.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 0.000244140625,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "city": "Mysuru",
+        "state": "Karnataka",
+        "slug": "mysuru",
+        "path": "D:\\geothink\\data\\dem_mysuru.tif",
+        "bounds_wgs84": [
+          76.52,
+          12.18,
+          76.76,
+          12.42
+        ],
+        "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+        "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+        "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+        "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+        "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "downloaded_at": "2026-10-29T13:50:05.016656+00:00",
+        "tile_zoom": 12,
+        "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+        "sha256": "39718f4b5ea5189b8a26ae834971be85801cafd3cd46be9bc3fcbe112965d45e",
+        "tiles": [
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2918/1905.tif",
+            "sha256": "b30019b9168e552e80795cc2d307b671ea10e606f1d86cbee7379e46e0c3f27e"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2918/1906.tif",
+            "sha256": "180f4205c46acdc1b85e659c43940bab1a720ebc2a53abd037d087872f8d2461"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2918/1907.tif",
+            "sha256": "c02dd3cf48ab31799b8c4c4488443c72f72e9b0b2a8c52e40896a89fadfc16ee"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2918/1908.tif",
+            "sha256": "eef429df18b43e9fad82d17c04d6aa371b31f22ab584a18e3a13c29ce7c8b2a1"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2919/1905.tif",
+            "sha256": "3ffb7f7245ac74fb12ddfc430d48870d90ce0be125901a956cf9e29158352381"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2919/1906.tif",
+            "sha256": "659856a476763575abe9b886692f07294019d93b00a34efe36726446fc5ae60f"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2919/1907.tif",
+            "sha256": "08896c1645a65d8954b9669c95157157b807535e63188cfb6c425cdc2672e4e3"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2919/1908.tif",
+            "sha256": "e95aba3e47c7734a26c8189c62e57d34a3399747d4dc81c391165db4d9772052"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2920/1905.tif",
+            "sha256": "0f0c00e4390351bf1baff364f62dc7a7e54c9ec4920fd9b551bde93b8c3383fa"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2920/1906.tif",
+            "sha256": "30c1992800739208aedcbd2dac3f4ffa690ce53e82c1c7219499ac29732366df"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2920/1907.tif",
+            "sha256": "f85358e64fce6bc682bb4e1d52c8542824ff7977e550303fb239f514aed9630f"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2920/1908.tif",
+            "sha256": "985260b845b60083dfa6cdab9f878a7da2ac867c1bf4b438a16e83d581cdbe35"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2921/1905.tif",
+            "sha256": "a6b26adc5d1191c181878ac8f36b2e24ad2be42efa61e2d60f33489891648fce"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2921/1906.tif",
+            "sha256": "d562ea0f8791e7f969878200d96b874ce5faa832a83529a4e23ec15de35127f0"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2921/1907.tif",
+            "sha256": "1f997ff8502a7341ee973ee65500cc8bd6aa053587d87b94c569e83798d812a8"
+          },
+          {
+            "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2921/1908.tif",
+            "sha256": "2dc3e014851e919d44876cdefbab455ae3bfaa22bbedc47729dc8d508d5962ab"
+          }
+        ]
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 17.2,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Trichy",
+      "state": "Tamil Nadu",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        2300,
+        2362
+      ],
+      "bounds_wgs84": [
+        78.35597977681788,
+        10.55687689903443,
+        79.02067920701938,
+        11.196872045634008
+      ],
+      "pixel_size_m": [
+        30.553689453737256,
+        30.553689453737256
+      ],
+      "classified_pct": 97.753,
+      "classified_cells": 5310520,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 41.279,
+      "stream_cells": 169286,
+      "hand_min": 0.0,
+      "hand_max": 390.9609069824219,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\trichy_02d0db63e79f",
+      "risk_raster": "D:\\geothink\\outputs\\trichy_02d0db63e79f\\flood_risk_trichy.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 0.0001220703125,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "source": "Existing local DEM; original provenance not recorded",
+        "path": "D:\\geothink\\data\\dem_trichy.tif"
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy."
+      ],
+      "seconds": 72.83,
+      "interior_flow_outlets": 0
+    },
+    {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "engine": "whitebox",
+      "requested_planner_mode": "local",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        1458,
+        1430
+      ],
+      "bounds_wgs84": [
+        80.06307327750923,
+        12.888024267988415,
+        80.4655077415122,
+        13.29018390827696
+      ],
+      "pixel_size_m": [
+        30.41914528842432,
+        30.41914528842432
+      ],
+      "classified_pct": 98.655,
+      "classified_cells": 2056900,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 61.042,
+      "stream_cells": 195620,
+      "hand_min": 0.0,
+      "hand_max": 138.47703552246094,
+      "status": "passed",
+      "planner_mode": "local",
+      "output_dir": "D:\\geothink\\outputs\\chennai_e0eeba52376f",
+      "risk_raster": "D:\\geothink\\outputs\\chennai_e0eeba52376f\\flood_risk_chennai.tif",
+      "conditioning": {
+        "tool": "FillDepressions",
+        "version": "WhiteboxTools v2.0.0 by Dr. John B. Lindsay (c) 2017-2021",
+        "flat_increment_m": 3.0517578125e-05,
+        "numeric_rule": "two float32 ULPs at the maximum absolute input elevation, with a 1 micrometre floor",
+        "reason": "Retain strictly descending flat drainage paths after the native tool writes float32 elevations",
+        "scope": "Numerical terrain conditioning, not flood-threshold calibration"
+      },
+      "dem_source": {
+        "source": "Existing local DEM; original provenance not recorded",
+        "path": "D:\\geothink\\data\\dem_chennai.tif"
+      },
+      "warnings": [
+        "Terrain-based susceptibility only: HAND thresholds are heuristic; no rainfall, discharge, tides or observed flood extents are modeled. Internal quality scores are not predictive accuracy.",
+        "Coastal indicators were detected. This run uses HAND screening and does not simulate storm surge or coastal inundation.",
+        "No land/water mask is supplied. Sea-level open-water pixels in the DEM can appear highly susceptible; percentages describe classified raster cells, not land area."
+      ],
+      "seconds": 39.14,
+      "interior_flow_outlets": 0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "city": "Vijayawada",
+  "state": "Andhra Pradesh",
+  "slug": "vijayawada",
+  "path": "D:\\geothink\\data\\dem_vijayawada.tif",
+  "bounds_wgs84": [
+    80.52,
+    16.4,
+    80.76,
+    16.64
+  ],
+  "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+  "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+  "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+  "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded_at": "2026-10-29T13:49:51.697128+00:00",
+  "tile_zoom": 12,
+  "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+  "sha256": "2385f54a027c7f42dd844505ce392c686fa0e960e9f522c1a20923ac3e9d24c0",
+  "tiles": [
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1855.tif",
+      "sha256": "95a8a1cbd94f9c7a2c18fee6b9e902590d8ac3c6d1f9514e5315ba95fb8e8df5"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1856.tif",
+      "sha256": "3ccd10507737aa382f00d19ece53cd6bb754aaad52f40477037ef6e03f39f8b9"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1857.tif",
+      "sha256": "3264d1ef332d0c658324d645abab98ae5f181dfab2a5fca5b7e1f6748afd9c20"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2964/1858.tif",
+      "sha256": "7d63bc4592ada5de79f9609c37dbc527b150aad55d75816b8e223faa3dd64462"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1855.tif",
+      "sha256": "388791fe35818276d599d7e6ae4938b5aeefc0527f71053b75cb4c5fa53eaeb4"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1856.tif",
+      "sha256": "9748896a3c6ec0e35af6f6bccf220f2e0ceb018c878de2650449c8286f5fbd09"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1857.tif",
+      "sha256": "c05a3f3c72ee0c2edd8372fb759bb31e90f98f7617672b3ad18a5e25626325f3"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2965/1858.tif",
+      "sha256": "90fe0326f4a7c0e6c952fab63c66bf72789b882436c62c5f0a689332a3defddc"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1855.tif",
+      "sha256": "d6dada9d50ef1348d308d743985a591c8e2ee6d4aa115360d84902b286aa9ae9"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1856.tif",
+      "sha256": "167616624a958b08adc4cb4f3bd47ea56cf208e62e9e55ba7f7d48d61469343c"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1857.tif",
+      "sha256": "dfe73e2ed86ce5342cb7acb3a05a246e8d79fcef1a53bec72db91718bdbb2d4c"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2966/1858.tif",
+      "sha256": "55443792a296461f90125be31189e380fa24b94c53ffaf0139d3ac1a1d02f6f2"
+    }
+  ],
+  "acquisition_date": "Not inferred from download time; source terrain is historical/blended"
+}

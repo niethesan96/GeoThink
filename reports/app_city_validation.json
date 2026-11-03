@@ -1,0 +1,389 @@
+{
+  "purpose": "App generator and map regression under legacy Windows console encoding; not flood accuracy",
+  "runs": [
+    {
+      "city": "Mysuru",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        876,
+        862
+      ],
+      "bounds_wgs84": [
+        76.51862168063033,
+        12.178695360871854,
+        76.76159695371464,
+        12.421452626886904
+      ],
+      "pixel_size_m": [
+        30.473864839304703,
+        30.473864839304703
+      ],
+      "classified_pct": 97.084,
+      "classified_cells": 733093,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 19.182,
+      "stream_cells": 20878,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 321.81927490234375,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\mysuru_b5ef8718c7d7",
+      "seconds": 14.67
+    },
+    {
+      "city": "Bengaluru",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        881,
+        864
+      ],
+      "bounds_wgs84": [
+        77.47762259796883,
+        12.847634959516096,
+        77.72249922599785,
+        13.092419513137445
+      ],
+      "pixel_size_m": [
+        30.45368222886313,
+        30.45368222886313
+      ],
+      "classified_pct": 96.412,
+      "classified_cells": 733870,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 18.888,
+      "stream_cells": 19804,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 97.3984375,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\bengaluru_89fe7b783bdc",
+      "seconds": 14.27
+    },
+    {
+      "city": "Hyderabad",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        892,
+        858
+      ],
+      "bounds_wgs84": [
+        78.35655367998076,
+        17.267107505097687,
+        78.60319011312794,
+        17.513049852497524
+      ],
+      "pixel_size_m": [
+        30.15098262037676,
+        30.15098262037676
+      ],
+      "classified_pct": 95.648,
+      "classified_cells": 732026,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 21.285,
+      "stream_cells": 21233,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 103.88571166992188,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\hyderabad_4ec59251ccdb",
+      "seconds": 16.84
+    },
+    {
+      "city": "Kochi",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        871,
+        864
+      ],
+      "bounds_wgs84": [
+        76.16914352089255,
+        9.85911381458671,
+        76.41114525569654,
+        10.10093920313368
+      ],
+      "pixel_size_m": [
+        30.586424659573485,
+        30.586424659573485
+      ],
+      "classified_pct": 98.234,
+      "classified_cells": 739251,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 55.849,
+      "stream_cells": 24721,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 64.2492904663086,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\kochi_377ee96d971b",
+      "seconds": 12.97
+    },
+    {
+      "city": "Coimbatore",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32643",
+      "shape": [
+        875,
+        864
+      ],
+      "bounds_wgs84": [
+        76.83850857335915,
+        10.89841858251309,
+        77.08157359261811,
+        11.141567113940122
+      ],
+      "pixel_size_m": [
+        30.546664426327467,
+        30.546664426327467
+      ],
+      "classified_pct": 96.565,
+      "classified_cells": 730034,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 27.74,
+      "stream_cells": 25199,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 893.2088623046875,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\coimbatore_3725794ac3f7",
+      "seconds": 13.52
+    },
+    {
+      "city": "Vijayawada",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        881,
+        850
+      ],
+      "bounds_wgs84": [
+        80.51940695752162,
+        16.39956588645609,
+        80.76032746920616,
+        16.640416339580824
+      ],
+      "pixel_size_m": [
+        30.190207405282482,
+        30.190207405282482
+      ],
+      "classified_pct": 97.432,
+      "classified_cells": 729621,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 64.266,
+      "stream_cells": 25023,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 321.87310791015625,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\vijayawada_33e02c88805a",
+      "seconds": 12.97
+    },
+    {
+      "city": "Trichy",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        2300,
+        2362
+      ],
+      "bounds_wgs84": [
+        78.35597977681788,
+        10.55687689903443,
+        79.02067920701938,
+        11.196872045634008
+      ],
+      "pixel_size_m": [
+        30.553689453737256,
+        30.553689453737256
+      ],
+      "classified_pct": 97.752,
+      "classified_cells": 5310496,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 41.299,
+      "stream_cells": 169293,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 390.9609069824219,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\trichy_1fbf0f135d8a",
+      "seconds": 47.06
+    },
+    {
+      "city": "Chennai",
+      "console_encoding": "cp1252",
+      "console_errors": "backslashreplace",
+      "checks": {
+        "only_documented_classes": true,
+        "correct_utm_zone": true,
+        "aligned_processing_grids": true,
+        "no_interior_flow_sinks": true,
+        "finite_nonnegative_hand": true,
+        "nonempty_drainage": true,
+        "stream_hand_zero": true,
+        "classified_cells_exist": true,
+        "statistics_match_raster": true,
+        "all_artifacts_exist": true,
+        "all_steps_observed": true
+      },
+      "passed": true,
+      "processing_crs": "EPSG:32644",
+      "shape": [
+        1458,
+        1430
+      ],
+      "bounds_wgs84": [
+        80.06307327750923,
+        12.888024267988415,
+        80.4655077415122,
+        13.29018390827696
+      ],
+      "pixel_size_m": [
+        30.41914528842432,
+        30.41914528842432
+      ],
+      "classified_pct": 98.655,
+      "classified_cells": 2056899,
+      "coverage_status": "near_complete",
+      "coverage_warning": null,
+      "high_pct_of_classified": 66.208,
+      "stream_cells": 195601,
+      "hand_min": 0.0,
+      "interior_flow_outlets": 0,
+      "hand_max": 138.47703552246094,
+      "map_rendered": true,
+      "unicode_ui_log_preserved": true,
+      "status": "passed",
+      "output_dir": "D:\\geothink\\outputs\\chennai_f49d2b46e19e",
+      "seconds": 25.05
+    }
+  ]
+}

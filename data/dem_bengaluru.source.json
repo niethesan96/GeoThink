@@ -1,0 +1,88 @@
+{
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "slug": "bengaluru",
+  "path": "D:\\geothink\\data\\dem_bengaluru.tif",
+  "bounds_wgs84": [
+    77.48,
+    12.85,
+    77.72,
+    13.09
+  ],
+  "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+  "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+  "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+  "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded_at": "2026-10-29T13:48:33.230861+00:00",
+  "tile_zoom": 12,
+  "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+  "sha256": "5c6d10a551f2d989996718cb2208160aface6f3c008535e1fce461aaa61c5d45",
+  "tiles": [
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1897.tif",
+      "sha256": "4987fa1574a2c02d5c8fbd3d2d4533f7903b4f0861f33de9fb60d55283f1a414"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1898.tif",
+      "sha256": "b4ed56d10f3ca07a84ea78d6e2df76aab89c6f4cfa8bf781d890654867eca901"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1899.tif",
+      "sha256": "ed0f5677d504d9aa85f16c688546a03ada25e863c4347484915ccac7385b60d8"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2929/1900.tif",
+      "sha256": "524c261049282da7326146c416672ccf10b54366b6915273522a457eec134f26"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1897.tif",
+      "sha256": "492f440178d523fafe2f2a0b33da403a85f1a37b03a756c7ce4b2a073d5ab04e"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1898.tif",
+      "sha256": "f898ca9447589d818101822422b5882693661bf33ec33a1f5a52806f6a0d251a"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1899.tif",
+      "sha256": "cf73ceb1d8c6849ad4e11e4855dcc95751d3cc2f206a70c08368f3f42b2dadcc"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2930/1900.tif",
+      "sha256": "cb035fd03bff4b044252aa1b999e43b59cbafdcede01652856341e4a2d0df0b7"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1897.tif",
+      "sha256": "b631ff09a007282db7ede6480d7939587e0ae1cedfc977c9e486bffcbbd9087c"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1898.tif",
+      "sha256": "bfa6abd90405a2215519f91e9d0e75a3b848a3a4cbca83b3352e63ecdce297ee"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1899.tif",
+      "sha256": "6f5a9fe6d7a923ace2d77c5054d96cefe023078bcfb998cbb38f75b5b6e86a45"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2931/1900.tif",
+      "sha256": "d8c09f726d5f2c9a3dd0b7c110d71fa495c7f7077e60ce1e1de3c7337881675d"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1897.tif",
+      "sha256": "caa852ada2a452f655b4e9f28bfe009282507729d523dc2ebfe993de7db77f4c"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1898.tif",
+      "sha256": "9f39b2ecb195a4f0af2f49d52440ff682b5d0a8ad1d51eb74d7c773df74991d8"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1899.tif",
+      "sha256": "478300fbfa22f4c67018784538aa74e24a461965ab47ede4be3a54404e231d23"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2932/1900.tif",
+      "sha256": "358f74523c7f31673d8c338dcecc8920d0117bc95fdb429ebdad33e666f249aa"
+    }
+  ],
+  "acquisition_date": "Not inferred from download time; source terrain is historical/blended"
+}

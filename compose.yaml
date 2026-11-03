@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: geothink
+      POSTGRES_USER: geothink
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-geothink-local-only}
+    volumes:
+      - spatial-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geothink -d geothink"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    image: geothink:local
+    environment: &app-environment
+      DATABASE_URL: postgresql://geothink:${POSTGRES_PASSWORD:-geothink-local-only}@db:5432/geothink
+      GEOTHINK_PLANNER: ${GEOTHINK_PLANNER:-auto}
+      GEOTHINK_ENGINE: ${GEOTHINK_ENGINE:-whitebox}
+      GEOTHINK_EMBEDDED_WORKER: "0"
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+    volumes: &app-volumes
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    image: geothink:local
+    command: ["python", "worker.py"]
+    environment: *app-environment
+    volumes: *app-volumes
+    depends_on:
+      api:
+        condition: service_started
+  ui:
+    image: geothink:local
+    command: ["python", "app.py"]
+    environment: *app-environment
+    volumes: *app-volumes
+    ports:
+      - "127.0.0.1:7860:7860"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  spatial-db:

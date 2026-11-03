@@ -1,0 +1,88 @@
+{
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "slug": "hyderabad",
+  "path": "D:\\geothink\\data\\dem_hyderabad.tif",
+  "bounds_wgs84": [
+    78.36,
+    17.27,
+    78.6,
+    17.51
+  ],
+  "aoi_type": "Rectangular city-centred research AOI, not municipal boundary",
+  "source": "Mapzen Terrain Tiles, elevation-tiles-prod AWS Open Data",
+  "source_catalog": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "Global ETOPO1 terrain data: NOAA; global GMTED2010 and SRTM terrain data courtesy of USGS; Mapzen/Terrain Tiles",
+  "attribution_details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded_at": "2026-10-29T13:48:46.987129+00:00",
+  "tile_zoom": 12,
+  "output_sampling": "1 arc-second, bilinear resampling; mixed-source elevation, not independently verified SRTM 30m",
+  "sha256": "133557be23492efa46d3a31f62630ff7a2428c80bff373573cb5ecfb5ff81189",
+  "tiles": [
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1845.tif",
+      "sha256": "69d78e720d2b8192aa6c6b8ab106599f81a63c06ad1fcbfc155b3d98e9b1a650"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1846.tif",
+      "sha256": "03d37608598397b83454064a148ccfb8c673a790c01237cc9e7f92978842ab47"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1847.tif",
+      "sha256": "bff9805e26f3e8bba1de3ebaacece64ecd8c2ea409eeb2e464c855b72d546a81"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2939/1848.tif",
+      "sha256": "cdecdee987cb1c41ec0b2644462fae6af564217c68b9fc079a37d97710cbb051"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1845.tif",
+      "sha256": "8a0a4d0f0b85a84d176ba34d6905caab7b8df2a96dab9b8a2609277b4a62fb8f"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1846.tif",
+      "sha256": "b5535236ff131cebe54a5a5a203dbddc1dc66fc25c30d8bbf855d3c0465f6d38"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1847.tif",
+      "sha256": "fc23d31e7784e71d3985b8b9319ac985d2c1c9e982d15314dc249a43cafb1f05"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2940/1848.tif",
+      "sha256": "388ec895d7a02aef07b9a6071388561fa73743a4930ba7e1444e66ee3816d40b"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1845.tif",
+      "sha256": "083a12ea0cf204d8f71adc9ed17a8199a8692113b53f6834d9be345f46875efe"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1846.tif",
+      "sha256": "90857f0d08a589f47d7005d1891b184fc0938d81fc3783cf1e6e81933d4251fa"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1847.tif",
+      "sha256": "1ada9d9298a5d9219ef39117d662ab64f07d3bddc33e3e8a22e07abc85d4f8d5"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2941/1848.tif",
+      "sha256": "52e989178b5ea6d70e54ae826cf4aaaee5c538ce1216472cc52a97b4205cc104"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1845.tif",
+      "sha256": "9043e4192eb0e4fc624dbdee3257cc2edb3605aa49c9923d11bc6d880e779c8a"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1846.tif",
+      "sha256": "76e2aa2cbf1d09386211cd1ee06bab77bbae6ac280c56bc5c33326a4cff55605"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1847.tif",
+      "sha256": "340f7a4f384c51f9711a0c639af0b799494659d6472bca99518710e9e4ff9ad1"
+    },
+    {
+      "url": "https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/2942/1848.tif",
+      "sha256": "014c00f8a5cecaa78427db71579333a03e55ba7f3227d6a94c183cd059ad85f1"
+    }
+  ],
+  "acquisition_date": "Not inferred from download time; source terrain is historical/blended"
+}

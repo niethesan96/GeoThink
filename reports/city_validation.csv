@@ -1,0 +1,9 @@
+city,state,engine,planner_mode,status,processing_crs,classified_pct,seconds,output_dir,error
+Bengaluru,Karnataka,whitebox,local,passed,EPSG:32643,96.412,28.22,D:\geothink\outputs\bengaluru_9ce9b0a6a4c3,
+Hyderabad,Telangana,whitebox,local,passed,EPSG:32644,95.648,19.44,D:\geothink\outputs\hyderabad_6565f7dc79b9,
+Kochi,Kerala,whitebox,local,passed,EPSG:32643,98.234,18.09,D:\geothink\outputs\kochi_d3b194bd3881,
+Coimbatore,Tamil Nadu,whitebox,local,passed,EPSG:32643,96.565,18.83,D:\geothink\outputs\coimbatore_25cf874e5258,
+Vijayawada,Andhra Pradesh,whitebox,local,passed,EPSG:32644,97.432,18.33,D:\geothink\outputs\vijayawada_c914b62d9a32,
+Mysuru,Karnataka,whitebox,local,passed,EPSG:32643,97.084,17.2,D:\geothink\outputs\mysuru_4f5d60083dde,
+Trichy,Tamil Nadu,whitebox,local,passed,EPSG:32644,97.753,72.83,D:\geothink\outputs\trichy_02d0db63e79f,
+Chennai,Tamil Nadu,whitebox,local,passed,EPSG:32644,98.655,39.14,D:\geothink\outputs\chennai_e0eeba52376f,

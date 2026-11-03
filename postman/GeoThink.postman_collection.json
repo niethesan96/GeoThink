@@ -1,0 +1,15 @@
+{
+  "info": {"name": "GeoThink workflow and durable jobs", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}, {"key": "job_id", "value": ""}],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+    {"name": "Available DEM regions", "request": {"method": "GET", "url": "{{baseUrl}}/regions"}},
+    {"name": "Queue a flood analysis", "request": {"method": "POST", "url": "{{baseUrl}}/jobs", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"query\": \"Find flood prone areas near rivers\",\n  \"region\": \"Trichy\"\n}"}}, "event": [{"listen": "test", "script": {"exec": ["pm.test('Accepted', function () { pm.response.to.have.status(202); });", "pm.collectionVariables.set('job_id', pm.response.json().job_id);"]}}]},
+    {"name": "Read job", "request": {"method": "GET", "url": "{{baseUrl}}/jobs/{{job_id}}"}},
+    {"name": "Cancel job between GIS operations", "request": {"method": "POST", "url": "{{baseUrl}}/jobs/{{job_id}}/cancel"}},
+    {"name": "Retry a terminal job", "request": {"method": "POST", "url": "{{baseUrl}}/jobs/{{job_id}}/retry"}},
+    {"name": "List jobs", "request": {"method": "GET", "url": "{{baseUrl}}/jobs"}},
+    {"name": "Spatial run search", "request": {"method": "GET", "url": "{{baseUrl}}/analyses?bbox=78,10,81,14&limit=20"}},
+    {"name": "Execute and wait", "request": {"method": "POST", "url": "{{baseUrl}}/execute", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"query\":\"Find flood zones near rivers\",\"region\":\"Chennai\"}"}}}
+  ]
+}
