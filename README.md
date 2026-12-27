@@ -1,127 +1,83 @@
 # GeoThink
 
-Convert a flood-related natural-language request into a validated GIS workflow,
-execute it on a local DEM, and inspect the resulting susceptibility map.
+**Natural-language GIS workflows for flood susceptibility mapping**
 
-## Run on Windows
+[![Explore the live GeoThink demo](https://img.shields.io/badge/Explore_live_demo-087765?style=for-the-badge)](https://niethesan96.github.io/GeoThink/)
 
-The supplied `venv` is ready to use:
+[Run locally](#run-locally) · [Validation report](reports/SOUTH_INDIA_VALIDATION.md) · [Website source](https://github.com/niethesan96/GeoThink/tree/gh-pages)
 
-```powershell
-cd D:\geothink
-.\venv\Scripts\python.exe app.py
+GeoThink turns a question such as *“Find flood-prone areas near rivers and drainage”* into a sequence of GIS operations. It traces water flow across a digital elevation model (DEM), identifies low-lying terrain connected to drainage, and exports a map with the workflow and parameters used to produce it.
+
+| | Browser demo | Local application |
+|---|---|---|
+| Data | Eight saved city analyses | Included DEMs or your own terrain data |
+| Interaction | Search by city and layer, inspect a location, adjust opacity | Run new workflows, compare cities, upload observed flood extents |
+| Outputs | Interactive layers and a city summary | GeoTIFFs, maps, benchmark scores and execution records |
+| Requirements | Browser with internet access | Python 3.11, no API key required for local planning |
+
+Try **High risk in Kochi** in the [demo](https://niethesan96.github.io/GeoThink/), then switch to **Mysuru streams** and click a location to inspect its classification. The browser uses keyword filters on saved results. The Python application performs the terrain analysis.
+
+![GeoThink workspace showing Coimbatore's classified terrain over satellite imagery](reports/ui_workspace.jpg)
+
+## Run locally
+
+The following commands use Git Bash on Windows with Python 3.11 installed. If you already cloned the repository, start in its root directory and skip the first two lines.
+
+```bash
+git clone https://github.com/niethesan96/GeoThink.git
+cd GeoThink
+py -3.11 -m venv venv
+source venv/Scripts/activate
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-Open <http://127.0.0.1:7860>. Enter `Find flood-prone areas near rivers` and select
-`Trichy`, `Chennai`, `Bengaluru`, `Hyderabad`, `Kochi`, `Coimbatore`, `Vijayawada` or `Mysuru`. The region picker lists loaded DEMs. `Tiruchirappalli`, `Madras`, `Bangalore`, `Cochin` and `Mysore` are recognized aliases.
-The first import can take a while; a full-resolution Trichy analysis takes about
-1–2 minutes on this machine. Progress appears in the pipeline logs.
+On macOS or Linux, create the environment with `python3.11 -m venv venv` and activate it with `source venv/bin/activate`. Windows PowerShell users can launch the installed environment with `./run.ps1`.
 
-Alternatively, use `./run.ps1` for the web app or `./run.ps1 -Api` for the API.
-The API documentation is at <http://127.0.0.1:8000/docs>.
+1. Open [the workspace](http://127.0.0.1:7860/) and select **New analysis**.
+2. Choose **Mysuru**, enter *“Find flood-prone areas near rivers and drainage”*, and select **Run analysis**.
+3. Inspect the map and the class breakdown in **Overview**. Open **Export maps and data** to download the rasters or **Audit & methods** to inspect the workflow.
 
-For a fresh Python 3.11+ environment:
+The included DEMs and cached documentation support local analysis. Interactive basemaps, satellite observations and external catalogs require internet access.
 
-```powershell
-python -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+## How the analysis works
 
-## Configuration
+| Stage | What GeoThink does | Implementation |
+|---|---|---|
+| Retrieve | Ranks cached GIS documentation using TF-IDF vectors and FAISS. | [Retrieval](rag.py), [index](doc_index.py) |
+| Plan | Converts the request into a JSON workflow using a local template or an optional language model. | [Agents](agents.py), [hazard classifier](hazard_classifier.py) |
+| Validate | Checks supported operations, parameter ranges, dependencies and the projection for the selected DEM. | [Schemas](schemas.py), [regions](regions.py) |
+| Execute | Reprojects the DEM, fills depressions, routes D8 flow, accumulates upstream cells and extracts streams. | [Executor](executor.py), [NumPy](hydrology.py), [WhiteboxTools](whitebox_engine.py) |
+| Classify and audit | Computes height above drainage, assigns classes and records parameters, timing and outputs. | [Metrics](metrics_evaluator.py), [provenance](provenance.py) |
 
-Copy `.env.example` to `.env` only when creating a new configuration. Preserve an
-existing `.env`. No API key is required for the reproducible local planner.
+### Reading the map
 
-- `GEOTHINK_PLANNER=auto` uses Groq when `GROQ_API_KEY` is set, otherwise the local
-  flood-screening template. Provider failures fall back to the local template
-  and are reported in the result. `local` always uses the template.
-- `FIRECRAWL_API_KEY` is optional. RAG indexes the full cached GIS manuals with FAISS/TF-IDF and returns source IDs and URLs. Use the audit panel to request a Firecrawl refresh; refresh outcomes and cache timestamps are reported.
-- `GEOTHINK_ENGINE=auto` (default) selects an installed WhiteboxTools executable, otherwise the built-in NumPy engine. `numpy` forces the built-in Priority-Flood/D8 implementation.
-  `whitebox` invokes installed native tools for depression filling, ESRI D8 direction, flow accumulation and elevation above streams (HAND). Install the Python package
-  with `pip install whitebox` and supply its executable before selecting it.
-  GeoThink does not download an executable during analysis.
+Height Above Nearest Drainage (HAND) measures how far a terrain cell sits above the stream it drains into. The default river-screening workflow uses these thresholds. Check each run's recorded parameters because other hazard profiles can change them.
 
-For another region, add `data/dem_<region_slug>.tif`. DEMs must contain elevation
-in metres and a valid CRS/NoData mask. UTM 44N was used for
-the legacy Tamil Nadu data. The current planner derives the metric UTM zone from the DEM centre (zone 43 for Bengaluru/Kochi, zone 44 for Hyderabad/Vijayawada). Execution rejects a workflow that requests a mismatched UTM zone.
+| Raster value | Class | HAND |
+|---|---|---|
+| 3 | High | Up to 2 m |
+| 2 | Medium | Above 2 m through 5 m |
+| 1 | Low | Above 5 m |
+| 0 | Unclassified | Missing terrain or no connected stream within the study area |
 
-## Pipeline and outputs
+**Susceptibility describes terrain.** The model does not simulate rainfall, river discharge, tides, storm surge or flood depth. A named river in the query does not select a specific mapped river. Coastal study areas can include open sea, particularly in Chennai. Use a land mask before estimating land exposure.
 
-1. Librarian retrieves relevant GIS documentation.
-2. Director builds a JSON plan, using an LLM or an explicitly labeled template.
-3. Validator checks operation support, ordering and transitive dependencies.
-4. Executor loads/reprojects the DEM, fills depressions, resolves D8 flow over
-   flats, accumulates upstream area, extracts drainage, computes downstream
-   connected HAND, classifies susceptibility and exports the results.
-5. Internal metrics assess coverage and consistency. Optional LLM runtime
-   repair preserves completed steps and resumes from a failed operation.
+Methods draw on [Nobre et al. (2011), HAND](https://www.sciencedirect.com/science/article/pii/S0022169411002599) and [Barnes et al. (2014), Priority-Flood](https://rbarnes.org/sci/2014_depressions.pdf).
 
-Every run owns `outputs/<region>_<unique_id>/`. Results from different requests
-cannot overwrite one another. The web app provides downloads for:
+## South India validation
 
-- The susceptibility GeoTIFF (`0` unclassified, `1` low, `2` medium, `3` high).
-- Filled DEM, D8 directions, flow accumulation, streams and HAND GeoTIFFs.
-- A PNG map and an interactive HTML map with a WGS84-reprojected overlay.
-- `analysis.json` with the executed workflow, planner mode, thresholds, logs,
-  warnings and metrics; `results.json` with raster output paths and counts.
+The recorded WhiteboxTools runs passed **11 integrity checks per city** across Bengaluru, Chennai, Coimbatore, Hyderabad, Kochi, Mysuru, Trichy and Vijayawada. Classified coverage ranged from **95.65% to 98.66%**. Coverage measures how many raster cells received a class. Measuring flood prediction accuracy requires an independently observed event.
 
-The interactive HTML map uses external Folium/Leaflet assets and basemap tiles;
-opening it requires internet access. Static maps and raster analysis work offline.
-The comparison tab uses each run's returned artifact paths.
+![Terrain susceptibility maps for eight study areas in five South Indian states](reports/city_maps.png)
 
-## API
+[Read the validation report](reports/SOUTH_INDIA_VALIDATION.md) · [Inspect the checks](reports/city_validation.json) · [Download the results table](reports/city_validation.csv)
 
-```powershell
-.\venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
-Invoke-RestMethod -Uri http://127.0.0.1:8000/execute -Method Post `
-  -ContentType application/json `
-  -Body '{"query":"Find flood zones near rivers","region":"Trichy"}'
-```
+The study areas are rectangles around cities. Six use blended historical Terrain Tiles data with source URLs, hashes and attribution in `data/dem_<city>.source.json`. Chennai and Trichy use the original project DEMs. Sampling at one arc-second does not guarantee uniform native 30 m resolution.
 
-`GET /health`, `GET /regions`, `POST /validate` and `POST /execute` are supported.
-Execution returns structured statistics, the workflow, a run ID and download
-URLs under `/artifacts/<run_id>/<filename>`. GIS work runs in a worker thread so
-the HTTP event loop remains responsive. Keep this local research service bound
-to localhost; it has no user authentication or job scheduler.
+## Compare against observed flooding
 
-## Validation
-
-```powershell
-.\venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Tests cover basin filling and mass conservation, slope-aware D8 selection,
-connected-drainage HAND, NoData, cycle detection, real raster execution, output
-isolation, schema errors, API input handling and runtime resumption.
-Full-size Trichy and Chennai smoke runs also produce example artifacts in
-`outputs/`.
-
-## Scientific scope
-
-This project performs **terrain-based flood susceptibility screening**. HAND
-uses drainage-connected flow paths, following [Nobre et al. (2011)](https://www.sciencedirect.com/science/article/pii/S0022169411002599).
-Depression filling follows [Priority-Flood, Barnes et al. (2014)](https://rbarnes.org/sci/2014_depressions.pdf).
-Drainage is DEM-derived; a query mentioning a river does not select a mapped
-named river. Cells whose drainage paths leave the DEM before reaching an
-extracted stream remain unclassified.
-
-Thresholds and the hazard classifier are heuristic. Coastal indicators adjust
-screening thresholds, but the engine does not simulate tides, storm surge,
-rainfall, discharge, flood depth or flood probability. Internal scores describe
-consistency, not accuracy against observed floods. External validation requires
-observed flood extents; the existing `evaluation.py` contains comparison helpers.
-No land/water mask is supplied with the DEMs. In particular, Chennai's DEM
-includes open sea at zero elevation: those cells can be classified high. Counts
-describe raster cells rather than exposed land, buildings or population. Supply
-an appropriate polygon boundary for clipping before interpreting land exposure.
-
-PyQGIS is not required or implemented. FAISS is the active documentation retriever; `build_index.py` rebuilds its index. Default normalized TF-IDF embeddings are deterministic lexical vectors and require no sentence-transformer download. Neighborhood and landmark helpers
-are optional and are not presented as observed validation data.
-
-
-## World map and observed flood benchmarks
-
-The **Workspace** tab opens on a completed analysis. It embeds a
+Run an analysis or choose a saved result in **Workspace**. It embeds a
 pan/zoom map with OpenStreetMap place names and Esri satellite basemaps,
 a prediction extent boundary, coordinates, measurement, fullscreen, prediction
 opacity and independent prediction/reference controls. Existing analyses can be
@@ -177,13 +133,61 @@ Provider references:
 - [NASA LANCE flood products and product guides](https://www.earthdata.nasa.gov/global-flood-product)
 - [Copernicus public activation/product API documentation](https://mapping.emergency.copernicus.eu/about/how-to-harvest-cems-mapping-data/emergency-response-data/)
 
+## Configuration
 
-## Completion against the initial project plan
+Copy `.env.example` to `.env` only when creating a new configuration. Preserve an
+existing `.env`. No API key is required for the reproducible local planner.
 
-See [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md) for the presentation-to-code
-mapping and the difference between implemented capabilities and external
-validation/deployment requirements. The user selected FastAPI/Gradio in place
-of adding a second Django/Streamlit interface.
+- `GEOTHINK_PLANNER=auto` uses Groq when `GROQ_API_KEY` is set, otherwise the local
+  flood-screening template. Provider failures fall back to the local template
+  and are reported in the result. `local` always uses the template.
+- `FIRECRAWL_API_KEY` is optional. RAG indexes the full cached GIS manuals with FAISS/TF-IDF and returns source IDs and URLs. Use the audit panel to request a Firecrawl refresh; refresh outcomes and cache timestamps are reported.
+- `GEOTHINK_ENGINE=auto` (default) selects an installed WhiteboxTools executable, otherwise the built-in NumPy engine. `numpy` forces the built-in Priority-Flood/D8 implementation.
+  `whitebox` invokes installed native tools for depression filling, ESRI D8 direction, flow accumulation and elevation above streams (HAND). Install the Python package
+  with `pip install whitebox` and supply its executable before selecting it.
+  GeoThink does not download an executable during analysis.
+
+To supply terrain for another region, add `data/dem_<region_slug>.tif`. DEMs must contain elevation
+in metres and a valid CRS/NoData mask. UTM 44N was used for
+the legacy Tamil Nadu data. The current planner derives the metric UTM zone from the DEM centre (zone 43 for Bengaluru/Kochi, zone 44 for Hyderabad/Vijayawada). Execution rejects a workflow that requests a mismatched UTM zone.
+
+### Files produced by a run
+
+Every run owns `outputs/<region>_<unique_id>/`. Results from different requests
+cannot overwrite one another. The web app provides downloads for:
+
+- The susceptibility GeoTIFF (`0` unclassified, `1` low, `2` medium, `3` high).
+- Filled DEM, D8 directions, flow accumulation, streams and HAND GeoTIFFs.
+- A PNG map and an interactive HTML map with a WGS84-reprojected overlay.
+- `analysis.json` with the executed workflow, planner mode, thresholds, logs,
+  warnings and metrics; `results.json` with raster output paths and counts.
+
+The interactive HTML map uses external Folium/Leaflet assets and basemap tiles;
+opening it requires internet access. Static maps and raster analysis work offline.
+The comparison tab uses each run's returned artifact paths.
+
+## REST API
+
+In a second terminal, activate the same environment and start FastAPI.
+
+```bash
+source venv/Scripts/activate
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Open [interactive API documentation](http://127.0.0.1:8000/docs) or run this request from another Git Bash terminal.
+
+```bash
+curl -X POST http://127.0.0.1:8000/execute \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"Find flood zones near rivers","region":"Mysuru"}'
+```
+
+`GET /health`, `GET /regions`, `POST /validate` and `POST /execute` are supported.
+Execution returns structured statistics, the workflow, a run ID and download
+URLs under `/artifacts/<run_id>/<filename>`. GIS work runs in a worker thread so
+the HTTP event loop remains responsive. Keep this local research service bound
+to localhost; it has no user authentication.
 
 ### Persistence, jobs and provenance
 
@@ -206,7 +210,7 @@ crashed process retained its in-memory GIS state.
 
 ### OSM and Microsoft footprints
 
-The map's context accordion adds mapped waterways using the supplied local OSM
+The map's context accordion adds mapped waterways using an optional local OSM
 extract first, then Overpass if no extract is available. Public Overpass requests
 are limited to 0.04 square degrees and can fail due to provider availability.
 Local extract snapshot dates are not assumed to be current.
@@ -219,83 +223,39 @@ Counts sample susceptibility at projected building centroids; they are exposure
 indicators, not damage estimates or ground-truth flood labels. Processing is
 limited to 200,000 overlapping buildings, and map rendering to 10,000 footprints.
 
-### Docker / PostGIS / Postman
+### Docker and PostGIS
 
-On a host with Docker installed:
+Run `docker compose up --build` to start the UI, API, PostGIS and a dedicated worker. The [Compose configuration](compose.yaml) shares `data/` and `outputs/` across services and binds the UI and API to localhost. Set `POSTGRES_PASSWORD` before use. The container deployment has not been independently verified.
 
-```powershell
-docker compose up --build
+Use the [Postman collection](postman/GeoThink.postman_collection.json) to exercise the API. See the [implementation notes](PLAN_IMPLEMENTATION.md) for the project scope and remaining validation work.
+
+## Tests and reproducibility
+
+Run the test suite from the repository root with the environment activated.
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
-The composition starts PostGIS, the API at localhost:8000, a dedicated worker and
-the UI at localhost:7860. Data and outputs are shared from the project folders.
-The image installs the official Whitebox executable during construction.
-Use an appropriate `POSTGRES_PASSWORD` in the environment for non-demo use;
-services publish only localhost ports by default. Docker is not installed in the
-current execution environment, so an actual container/PostGIS deployment has not
-been verified here. SQLite, queue behavior and source-level deployment files are
-checked locally.
+Tests cover basin filling and mass conservation, slope-aware D8 selection,
+connected-drainage HAND, NoData, cycle detection, real raster execution, output
+isolation, schema errors, API input handling and runtime resumption.
 
-Import `postman/GeoThink.postman_collection.json` into Postman to exercise health,
-regions, synchronous execution, durable jobs, cancellation/retry and spatial run
-search. Real benchmark agreement still requires an observed flood reference with
-known acquisition date, class definitions and observation coverage.
+| Command | Purpose |
+|---|---|
+| `python build_index.py` | Rebuild the local documentation index. |
+| `python prepare_city_dem.py` | Prepare the six Terrain Tiles study areas. Skip this when using the included DEMs. |
+| `python validate_cities.py` | Run the full city checks with native WhiteboxTools installed. Reports go to `outputs/city_validation_<timestamp>/`. |
+| `python validate_cities.py --fallback-checks --llm-check` | Include NumPy and automatic planner checks. |
+| `PYTHONIOENCODING=cp1252:strict python validate_app_cities.py` | Check Windows console compatibility, UI logs and map generation in Git Bash. |
 
+### Rebuild the demo layers
 
-## South India city validation
+The [GitHub Pages branch](https://github.com/niethesan96/GeoThink/tree/gh-pages) contains the standalone viewer. The [exporter](demo-tools/export_maps.py) uses local rasters from the eight successful runs listed in [the app validation report](reports/app_city_validation.json). A fresh clone needs to generate those rasters first.
 
-The completed eight-AOI test matrix, coverage results, numerical defect analysis
-and map gallery are in [the South India validation report](reports/SOUTH_INDIA_VALIDATION.md).
-
-`prepare_city_dem.py` downloads and caches real, public Terrain Tiles for six
-registered city-centred rectangular AOIs. The original Trichy/Chennai DEMs are
-preserved. Terrain Tiles are a blended historical elevation product; the output
-one-arc-second sampling is not a claim that every underlying observation has
-native 30 m resolution. Tile URLs, hashes, AOI bounds and attribution are saved
-in `data/dem_<city>.source.json`.
-
-```powershell
-.\venv\Scripts\python.exe prepare_city_dem.py
-.\venv\Scripts\python.exe validate_cities.py
-# Optional extra checks of the NumPy fallback and an available LLM provider:
-.\venv\Scripts\python.exe validate_cities.py --fallback-checks --llm-check
+```bash
+GEOTHINK_PLANNER=local python validate_app_cities.py
+python demo-tools/export_maps.py
 ```
 
-Validation covers Trichy, Chennai, Bengaluru, Hyderabad, Kochi, Coimbatore,
-Vijayawada and Mysuru across five southern states. It checks projection choice,
-processing-grid alignment, valid classes, HAND sign and stream values, counts,
-audit events and exported artifacts. Reports are written to
-`outputs/city_validation_<timestamp>/` as Markdown, JSON, CSV and a map gallery.
-A successful integration check does not establish observed flood accuracy.
-Unclassified cells remain unknown, and coastal water is not automatically land-masked.
-
-The app generator and map rendering can also be checked for all eight cities
-under a legacy Windows console encoding:
-
-```powershell
-$env:PYTHONIOENCODING = 'cp1252:strict'
-.\venv\Scripts\python.exe validate_app_cities.py
-Remove-Item Env:PYTHONIOENCODING
-```
-
-Results are saved in `reports/app_city_validation.json`. Console logging escapes
-unsupported symbols instead of stopping the pipeline; UI logs retain Unicode.
-
-The city tests found and fixed two problems: a Trichy-specific zone-44 planning
-assumption, and rounded flat-drainage gradients in the installed WhiteboxTools
-v2.0.0 float32 output. Conditioning now derives a representable increment (two
-float32 ULPs at the input elevation magnitude) and records it in
-`conditioning.json` and the run audit. This is a numerical routing correction;
-flood thresholds were not calibrated or adjusted to improve coverage. A native
-high-elevation plateau regression test checks that interior flow paths survive.
-
-
-## Interface layout
-
-The map-first workspace groups new analyses and saved results in the sidebar,
-with coverage, classified-cell counts, susceptibility share and processing time
-shown above the active map. Map layers, observed benchmarks and exposure tools
-are expandable sections. Results, benchmark scores, context and execution logs
-have separate detail tabs. City comparisons, durable jobs/history and audit
-records remain available in the main navigation. On narrow screens, the map
-appears before the sidebar; the header's New analysis link jumps to the inputs.
+The first command refreshes the tracked validation report with local run paths. The second writes eight PNG layers and `cities.js` to `demo-tools/dist/`. Each pixel stores the susceptibility class in the two lowest bits and the drainage flag in the third bit. The viewer reads these values to style the map and inspect locations. Exporting files locally does not redeploy the website.

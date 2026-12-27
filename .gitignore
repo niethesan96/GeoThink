@@ -17,3 +17,13 @@ data/tamilnadu/
 data/neighborhoods/
 data/map_sources/
 data/landmarks/
+
+# Local installers, settings and presentation files
+*.whl
+/settings.json
+/reports/*.zip
+/reports/mysuru_encoding_fix.jpg
+
+# Separate website checkout and regenerated browser layers
+/geothink-demo/
+/demo-tools/dist/
